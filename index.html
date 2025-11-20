@@ -98,6 +98,18 @@
         transform: translateY(-30px);
         z-index: 30;
       }
+      
+      /* 激活/计分状态发光特效 (Active Glow) - 更强烈 */
+      @keyframes pulse-glow {
+        0% { box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8); transform: scale(1.1); }
+        50% { box-shadow: 0 0 25px 8px rgba(255, 255, 255, 1); transform: scale(1.15); }
+        100% { box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8); transform: scale(1.1); }
+      }
+      .active-glow {
+        animation: pulse-glow 0.6s infinite alternate;
+        z-index: 100 !important;
+        border-color: white !important;
+      }
 
       /* 复古滚动条 */
       ::-webkit-scrollbar { width: 10px; }
@@ -112,13 +124,34 @@
         text-shadow: 3px 3px 0px #000;
       }
       
-      @keyframes float-score {
-        0% { transform: translateY(20px) scale(0.8); opacity: 0; }
-        20% { transform: translateY(0px) scale(1.1); opacity: 1; }
-        100% { transform: translateY(-50px) scale(1); opacity: 0; }
+      /* 计分板动画 - 入场 (Enter) */
+      @keyframes score-enter {
+        0% { transform: translateY(50px) scale(0.8); opacity: 0; }
+        100% { transform: translateY(0px) scale(1); opacity: 1; }
       }
-      .animate-score-float {
-        animation: float-score 2s forwards;
+      .animate-score-enter {
+        animation: score-enter 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      /* 计分板数值跳动 (Pulse) */
+      @keyframes score-pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+      }
+      .score-pulse {
+        animation: score-pulse 0.15s ease-out;
+      }
+
+      /* 火焰文字特效 (Fire Text for High Mult) */
+      @keyframes fire-flicker {
+        0% { text-shadow: 0 0 4px #fefcc9, 2px -2px 6px #feec85, -4px -4px 10px #ffae34, 4px -8px 14px #ec760c, -4px -12px 18px #cd4606; }
+        50% { text-shadow: 0 0 4px #fefcc9, 2px -2px 6px #feec85, -3px -5px 12px #ffae34, 3px -9px 16px #ec760c, -3px -13px 20px #cd4606; }
+        100% { text-shadow: 0 0 4px #fefcc9, 2px -2px 6px #feec85, -4px -4px 10px #ffae34, 4px -8px 14px #ec760c, -4px -12px 18px #cd4606; }
+      }
+      .text-fire {
+        color: #fff;
+        animation: fire-flicker 0.1s infinite alternate;
       }
 
       /* --- 版本特效 (Editions) --- */
@@ -134,7 +167,6 @@
         animation: foil-shine 3s linear infinite;
         box-shadow: 0 0 10px rgba(0, 0, 100, 0.5);
       }
-      /* 给 Foil 版增加一层深蓝滤镜 */
       .edition-foil::after {
         content: "";
         position: absolute;
@@ -168,7 +200,6 @@
         100% { filter: hue-rotate(360deg) brightness(1.2); }
       }
       .edition-polychrome {
-        /* 注意: 直接 hue-rotate 会改变卡牌花色颜色，这里主要用 box-shadow 和 border */
         box-shadow: 0 0 15px red, 0 0 5px blue;
         animation: poly-colors 3s linear infinite;
       }
@@ -239,7 +270,6 @@
         background: conic-gradient(from 0deg, #FE5F55, #009ddc, #2c3e50, #f0932b, #FE5F55) !important;
         opacity: 0.9;
       }
-      /* 遮罩让它看起来淡一点 */
       .enhance-wild::before {
         content: "";
         position: absolute;
@@ -253,12 +283,14 @@
       "imports": {
         "react": "https://aistudiocdn.com/react@^19.2.0",
         "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-        "react/": "https://aistudiocdn.com/react@^19.2.0/"
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "@/": "./"
       }
     }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>
